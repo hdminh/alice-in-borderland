@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alice in Borderland - Game Room</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Màn hình chào mừng -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <h1 class="game-title">Alice in Borderland</h1>
+                <h2 class="subtitle">Game Room</h2>
+                <div class="player-input">
+                    <input type="text" id="player-name" placeholder="Nhập tên của bạn" maxlength="20">
+                </div>
+                <div class="room-options">
+                    <div class="create-room-section">
+                        <div class="room-type-selection">
+                            <label class="room-type-label">
+                                <input type="radio" name="roomType" value="public" checked>
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">🌐 Phòng công khai</span>
+                            </label>
+                            <label class="room-type-label">
+                                <input type="radio" name="roomType" value="private">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">🔒 Phòng riêng tư</span>
+                            </label>
+                        </div>
+                        <div class="room-password-section" id="room-password-section" style="display: none;">
+                            <input type="password" id="room-password" placeholder="Nhập mật khẩu phòng" maxlength="20">
+                        </div>
+                        <button id="create-room-btn" class="btn btn-primary">Tạo phòng mới</button>
+                    </div>
+                    <div class="join-room-section">
+                        <input type="text" id="room-code" placeholder="Nhập mã phòng" maxlength="6">
+                        <input type="password" id="join-password" placeholder="Mật khẩu (nếu có)" maxlength="20" style="display: none;">
+                        <button id="join-room-btn" class="btn btn-secondary">Tham gia phòng</button>
+                    </div>
+                </div>
+                <div class="room-list-section">
+                    <h3>Phòng đang hoạt động:</h3>
+                    <div id="active-rooms-list">
+                        <!-- Danh sách phòng sẽ được thêm động -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phòng chờ -->
+        <div id="waiting-room" class="screen">
+            <div class="room-header">
+                <h2>Phòng chờ</h2>
+                <div class="room-info">
+                    <div class="room-code-display">
+                        Mã phòng: <span id="current-room-code"></span>
+                        <button id="copy-room-code" class="btn-copy">📋</button>
+                    </div>
+                    <div class="player-count-info">
+                        <span id="player-count">0/20</span> người chơi
+                    </div>
+                </div>
+            </div>
+            
+            <div class="room-controls">
+                <button id="start-game-btn" class="btn btn-danger" disabled>Bắt đầu trò chơi</button>
+                <button id="leave-room-btn" class="btn btn-secondary">Rời phòng</button>
+            </div>
+            <div id="waiting-message" class="waiting-message" style="display: none;">Chờ chủ phòng bắt đầu</div>
+            
+            <div class="waiting-content">
+                <div class="waiting-main">
+                    <div class="players-grid" id="players-list">
+                        <!-- Danh sách người chơi sẽ được thêm động -->
+                    </div>
+                </div>
+                <div class="chat-panel">
+                    <h4>Chat</h4>
+                    <div id="waiting-chat-messages" class="chat-messages"></div>
+                    <div class="chat-input-row">
+                        <input id="waiting-chat-input" type="text" placeholder="Nhập tin nhắn..." />
+                        <button id="waiting-chat-send-btn" class="btn btn-primary btn-small">Gửi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Màn hình trò chơi Dead or Alive -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <h2>Dead or Alive</h2>
+                <div class="game-info">
+                    <span>Thời gian: <span id="timer">15</span>s</span>
+                    <span>Phòng: <span id="round">1</span>/3</span>
+                </div>
+                <div class="game-controls">
+                    <button id="leave-game-btn" class="btn btn-danger btn-small">Rời phòng</button>
+                </div>
+            </div>
+            
+            <div class="game-content">
+                <div class="game-main">
+                    <div class="question-area">
+                        <h3 id="question-text">Chọn cửa để sống sót!</h3>
+                    </div>
+                    
+                    <div class="doors-container">
+                        <div class="door" data-door="1" data-direction="left">
+                            <div class="door-icon">⬅️</div>
+                            <div class="door-status"></div>
+                            <div class="door-hint"></div>
+                        </div>
+                        <div class="door" data-door="2" data-direction="forward">
+                            <div class="door-icon">⬆️</div>
+                            <div class="door-status"></div>
+                            <div class="door-hint"></div>
+                        </div>
+                        <div class="door" data-door="3" data-direction="right">
+                            <div class="door-icon">➡️</div>
+                            <div class="door-status"></div>
+                            <div class="door-hint"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="players-status">
+                        <h4>Trạng thái người chơi:</h4>
+                        <div id="game-players-list">
+                            <!-- Danh sách trạng thái người chơi -->
+                        </div>
+                    </div>
+                    
+                    <div class="spectator-view" id="spectator-view" style="display: none;">
+                        <h4>Bạn đã chết - Chế độ quan sát</h4>
+                        <p>Theo dõi lựa chọn của những người còn sống:</p>
+                        <div id="spectator-choices">
+                            <!-- Hiển thị lựa chọn của người khác -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-panel">
+                    <h4>Chat</h4>
+                    <div id="game-chat-messages" class="chat-messages"></div>
+                    <div class="chat-input-row">
+                        <input id="game-chat-input" type="text" placeholder="Nhập tin nhắn..." />
+                        <button id="game-chat-send-btn" class="btn btn-primary btn-small">Gửi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Màn hình kết quả -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <h2 id="result-title">Kết quả</h2>
+                <div id="result-message"></div>
+                <div class="survivors-list">
+                    <h3>Người sống sót:</h3>
+                    <div id="survivors"></div>
+                </div>
+                <div class="result-buttons">
+                    <button id="new-game-btn" class="btn btn-primary">Quay lại phòng chờ</button>
+                    <button id="leave-room-result-btn" class="btn btn-secondary">Rời phòng</button>
+                </div>
+            </div>
+            <div class="chat-panel">
+                <h4>Chat</h4>
+                <div id="result-chat-messages" class="chat-messages"></div>
+                <div class="chat-input-row">
+                    <input id="result-chat-input" type="text" placeholder="Nhập tin nhắn..." />
+                    <button id="result-chat-send-btn" class="btn btn-primary btn-small">Gửi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

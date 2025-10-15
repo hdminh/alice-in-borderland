@@ -1,0 +1,39 @@
+# Node dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Coverage reports
+coverage/
+
+# Build output / caches
+build/
+dist/
+.out/
+.next/
+.cache/
+.tmp/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+
+# IDE configs
+.vscode/
+.idea/
+
+# Swap files / temp
+*.swp
+*.swo
+*.local
