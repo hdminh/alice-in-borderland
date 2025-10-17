@@ -7,8 +7,8 @@ const CONFIG = {
   tickIntervalMs: 1000,          // Chu kỳ cập nhật đồng hồ (ms)
 
   // Server-side timers
-  cleanupIntervalMs: 300000,     // Chu kỳ dọn phòng cũ (ms) - 5 phút
-  roomInactivityThresholdMs: 3600000, // Ngưỡng không hoạt động để đóng phòng (ms) - 1 giờ
+  cleanupIntervalMs: 5 * 60 * 1000, // 5 minutes
+  roomInactivityThresholdMs: 10 * 60 * 1000, // 10 minutes
   endGameDelayMs: 2000,          // Độ trễ trước khi hiển thị màn kết thúc (ms)
   nextRoundCountdownSeconds: 5,  // Đếm ngược giữa các phòng (giây)
   maxRounds: 3                   // Số vòng tối đa của game

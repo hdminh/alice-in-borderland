@@ -1,0 +1,6 @@
+/* Common area layout */
+.common-area { width: 360px; display: flex; flex-direction: column; gap: 12px; }
+.ranking-and-chat { display: flex; flex-direction: column; gap: 12px; }
+
+/* Common header title */
+.room-code-title { color: #ff6b6b; text-shadow: 0 0 8px rgba(255, 107, 107, 0.4); font-weight: 800; letter-spacing: 1px; }

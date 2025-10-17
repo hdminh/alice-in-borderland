@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alice in Borderland - Game Room</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
     <div class="container">
@@ -42,7 +42,6 @@
                     </div>
                 </div>
                 <div class="room-list-section">
-                    <h3>Phòng đang hoạt động:</h3>
                     <div id="active-rooms-list">
                         <!-- Danh sách phòng sẽ được thêm động -->
                     </div>
@@ -78,7 +77,11 @@
                     </div>
                 </div>
                 <div class="chat-panel">
-                    <h4>Chat</h4>
+                    <div class="chat-header">
+                       <h4>Chat</h4>
+                       <button class="chat-toggle" aria-label="Ẩn/Hiện">_</button>
+                       <span class="unread-dot"></span>
+                     </div>
                     <div id="waiting-chat-messages" class="chat-messages"></div>
                     <div class="chat-input-row">
                         <input id="waiting-chat-input" type="text" placeholder="Nhập tin nhắn..." />
@@ -142,7 +145,11 @@
                 </div>
                 
                 <div class="chat-panel">
-                    <h4>Chat</h4>
+                    <div class="chat-header">
+                       <h4>Chat</h4>
+                       <button class="chat-toggle" aria-label="Ẩn/Hiện">_</button>
+                       <span class="unread-dot"></span>
+                     </div>
                     <div id="game-chat-messages" class="chat-messages"></div>
                     <div class="chat-input-row">
                         <input id="game-chat-input" type="text" placeholder="Nhập tin nhắn..." />
@@ -167,7 +174,11 @@
                 </div>
             </div>
             <div class="chat-panel">
-                <h4>Chat</h4>
+                <div class="chat-header">
+                   <h4>Chat</h4>
+                   <button class="chat-toggle" aria-label="Ẩn/Hiện">_</button>
+                   <span class="unread-dot"></span>
+                 </div>
                 <div id="result-chat-messages" class="chat-messages"></div>
                 <div class="chat-input-row">
                     <input id="result-chat-input" type="text" placeholder="Nhập tin nhắn..." />
@@ -178,7 +189,7 @@
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
-    <script src="config.js"></script>
-    <script src="script.js"></script>
+    <script src="/server/config.js"></script>
+    <script src="/legacy/script.js"></script>
 </body>
 </html>

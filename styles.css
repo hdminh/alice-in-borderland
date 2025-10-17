@@ -1133,3 +1133,51 @@ body.room-2 .chat-message .text,
 body.room-3 .chat-message .text {
     color: #e4e6eb; /* đồng bộ màu chữ với phòng chờ và theme tối */
 }
+/* Header layout: show only header when collapsed */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  position: relative;
+}
+.chat-header h4 {
+  margin: 0;
+}
+
+/* unread dot at top-right of header */
+.unread-dot {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: #ff3b30;
+  border-radius: 50%;
+  visibility: hidden;
+}
+
+/* Toggle button appearance: underscore when open, square when collapsed */
+.chat-toggle {
+  background: transparent;
+  border: 1px solid #2a2d31;
+  color: #e4e6eb;
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+  min-width: 24px;
+  text-align: center;
+}
+.chat-panel.collapsed .chat-toggle {
+  /* square look */
+  border-radius: 4px;
+}
+
+/* Collapsed: only header visible */
+.chat-panel.collapsed {
+  width: 320px; /* giữ kích thước thanh */
+}
+.chat-panel.collapsed .chat-messages,
+.chat-panel.collapsed .chat-input-row {
+  display: none;
+}

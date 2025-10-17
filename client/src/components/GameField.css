@@ -1,0 +1,250 @@
+/* GameField Component Styles */
+.game-field {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 50%, #2d5a27 100%);
+  border: 3px solid #1a3d16;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 0 20px rgba(0, 0, 0, 0.3),
+    0 8px 25px rgba(0, 0, 0, 0.4);
+  margin: 20px auto;
+}
+
+/* Field Background */
+.field-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+}
+
+.field-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(255, 255, 255, 0.1) 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255, 255, 255, 0.1) 40px
+    );
+}
+
+/* Start and Finish Lines */
+.start-line,
+.finish-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, #fff, #f0f0f0, #fff);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  z-index: 5;
+}
+
+.start-line span,
+.finish-line span {
+  position: absolute;
+  top: 10px;
+  left: 5px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+  transform: rotate(90deg);
+  transform-origin: left center;
+}
+
+.finish-line {
+  background: linear-gradient(to bottom, #ffd700, #ffed4e, #ffd700);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.finish-line span {
+  background: rgba(255, 215, 0, 0.9);
+  color: #333;
+}
+
+/* Game State Indicator */
+.game-state-indicator {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px 20px;
+  border-radius: 25px;
+  z-index: 15;
+  transition: all 0.3s ease;
+}
+
+.state-light {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.state-text {
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Green Light State */
+.game-state-indicator.green .state-light {
+  background: #4CAF50;
+  box-shadow: 
+    0 0 15px rgba(76, 175, 80, 0.8),
+    inset 0 0 10px rgba(255, 255, 255, 0.3);
+  animation: greenPulse 1s ease-in-out infinite;
+}
+
+.game-state-indicator.green {
+  background: rgba(76, 175, 80, 0.2);
+  border: 2px solid #4CAF50;
+}
+
+@keyframes greenPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Red Light State */
+.game-state-indicator.red .state-light {
+  background: #f44336;
+  box-shadow: 
+    0 0 15px rgba(244, 67, 54, 0.8),
+    inset 0 0 10px rgba(255, 255, 255, 0.3);
+  animation: redFlash 0.5s ease-in-out infinite;
+}
+
+.game-state-indicator.red {
+  background: rgba(244, 67, 54, 0.2);
+  border: 2px solid #f44336;
+}
+
+@keyframes redFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Waiting State */
+.game-state-indicator.waiting .state-light {
+  background: #FFC107;
+  box-shadow: 
+    0 0 10px rgba(255, 193, 7, 0.6),
+    inset 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.game-state-indicator.waiting {
+  background: rgba(255, 193, 7, 0.2);
+  border: 2px solid #FFC107;
+}
+
+/* Controls Hint */
+.controls-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  z-index: 15;
+}
+
+.controls-hint p {
+  margin: 2px 0;
+  line-height: 1.3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .game-field {
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+  }
+  
+  .game-state-indicator {
+    top: 10px;
+    padding: 8px 15px;
+  }
+  
+  .state-text {
+    font-size: 12px;
+  }
+  
+  .controls-hint {
+    bottom: 5px;
+    right: 5px;
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+}
+
+/* Game Field Container */
+.game-field-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-radius: 15px;
+  margin: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.game-field-title {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Animation for field entrance */
+.game-field {
+  animation: fieldEntrance 0.8s ease-out;
+}
+
+@keyframes fieldEntrance {
+  0% {
+    transform: scale(0.8) rotateY(10deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+}

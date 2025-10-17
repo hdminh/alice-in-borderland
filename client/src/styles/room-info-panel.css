@@ -1,0 +1,26 @@
+/* Room info panel */
+.room-info-panel { border: 1px solid #2a2d31; border-radius: 8px; padding: 8px; background: #1b1c1f; }
+.room-name { font-weight: 700; }
+.room-subinfo { display: flex; justify-content: space-between; color: #9aa0a6; font-size: 12px; }
+
+/* Mode box inside header */
+.mode-box { border: 1px solid #4b4f57; background: linear-gradient(180deg, #262a30 0%, #22262c 100%); border-radius: 10px; padding: 6px 10px; display: inline-flex; box-shadow: 0 6px 14px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04); transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.mode-box:hover { border-color: #5a5f68; box-shadow: 0 8px 18px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.05); }
+.mode-row { display: flex; align-items: center; gap: 10px; }
+.mode-name { font-weight: 700; color: #e5e7eb; letter-spacing: 0.2px; }
+.mode-box .btn.btn-secondary.btn-small { font-size: 12px; line-height: 1; padding: 6px 8px; height: auto; border-color: #3a3d42; background: #2b2e34; color: #e5e7eb; }
+.mode-box .btn.btn-secondary.btn-small:hover { background: #32353c; border-color: #5a5f68; }
+
+/* Improve mode row block */
+.room-info-panel .room-header > h2 + div { background: rgba(255,255,255,0.04); border: 1px solid #2a2d31; border-radius: 10px; padding: 6px 10px; }
+.room-info-panel .room-header > h2 + div .btn-small { padding: 6px 10px; }
+
+/* Split header layout: left = title + mode, right = code + count */
+.room-header.header-split { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-bottom: 0; }
+.room-header.header-split .header-left h2 { margin: 0; }
+.room-header.header-split .mode-row { margin-top: 0; }
+.room-header.header-split .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.room-header.header-split .room-code-display { justify-content: center; align-items: center; padding: 10px 16px; min-height: 40px; }
+.room-header.header-split .room-code-display .code-button,
+.room-header.header-split .room-code-display .privacy-badge,
+.room-header.header-split .room-code-display .players-badge { display: inline-flex; align-items: center; justify-content: center; line-height: 1; height: 32px; padding: 0 10px; border-radius: 8px; }

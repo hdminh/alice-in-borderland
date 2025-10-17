@@ -1,0 +1,35 @@
+/* Base layout and theme */
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%); color: #e4e6eb; min-height: 100vh; transition: background 1s ease; }
+.app { padding: 16px; }
+.screen { padding: 12px; }
+
+/* Titles */
+.game-title { font-size: 2.4rem; font-weight: 800; color: #ff6b6b; text-shadow: 0 0 20px rgba(255, 107, 107, 0.5); margin: 0; animation: glowTitle 2s ease-in-out infinite alternate; }
+.subtitle { font-size: 1.1rem; color: #4ecdc4; text-shadow: 0 0 10px rgba(78, 205, 196, 0.3); }
+@keyframes glowTitle { from { text-shadow: 0 0 20px rgba(255, 107, 107, 0.5); } to { text-shadow: 0 0 30px rgba(255, 107, 107, 0.8), 0 0 40px rgba(255, 107, 107, 0.3); } }
+
+/* Buttons */
+button { background: #2b2d30; color: #e4e6eb; border: 1px solid #2a2d31; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn { border: 1px solid #2a2d31; background: #2b2d30; color: #e4e6eb; border-radius: 10px; padding: 8px 12px; cursor: pointer; transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.05s ease; }
+.btn:hover { background: #32343a; box-shadow: 0 6px 14px rgba(0,0,0,0.25); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: #ef4444; border-color: #b91c1c; color: #fff; }
+.btn-primary:hover { background: #f05252; }
+.btn-primary:active { background: #dc2626; }
+.btn-secondary { background: #374151; border-color: #2d3748; color: #e5e7eb; }
+.btn-secondary:hover { background: #445063; }
+.btn-danger { background: #ef4444; border-color: #b91c1c; color: #fff; }
+.btn:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.35); }
+.btn-small { font-size: 12px; }
+
+/* Inputs */
+.input-field, .form-row input, .chat-input-row input { background: #202225; color: #e4e6eb; border: 1px solid #2a2d31; border-radius: 8px; padding: 10px 12px; outline: none; }
+.input-field:focus, .form-row input:focus, .chat-input-row input:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.25); }
+
+/* Generic grids */
+.players-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.player-card { border: 1px solid #2a2d31; border-radius: 8px; padding: 8px; background: #1b1c1f; }
+
+/* Error text utility */
+.error-text { color: #ef4444; font-size: 13px; background: rgba(239,68,68,0.1); padding: 6px 10px; border-radius: 6px; }

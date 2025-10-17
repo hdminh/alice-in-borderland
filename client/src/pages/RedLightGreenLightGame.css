@@ -1,0 +1,350 @@
+/* Red Light Green Light Game Styles */
+.red-light-green-light-screen {
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+  min-height: 100vh;
+}
+
+.red-light-green-light-screen .game-content {
+  display: flex;
+  height: 100vh;
+  gap: 20px;
+  padding: 20px;
+}
+
+.red-light-green-light-screen .game-left-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Game Header */
+.red-light-green-light-screen .game-header.panel {
+  border: 1px solid #2a2d31;
+  border-radius: 12px;
+  padding: 16px;
+  background: linear-gradient(180deg, #262a30 0%, #22262c 100%);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.red-light-green-light-screen .header-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.red-light-green-light-screen .card-badge {
+  width: 45px;
+  height: 60px;
+  background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  border: 2px solid #333;
+}
+
+.red-light-green-light-screen .card-badge.suit-red {
+  color: #dc143c;
+}
+
+.red-light-green-light-screen .card-rank {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.red-light-green-light-screen .card-suit {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.red-light-green-light-screen .mode-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Meta Panels */
+.red-light-green-light-screen .meta-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.red-light-green-light-screen .timer-panel,
+.red-light-green-light-screen .survivors-panel {
+  border: 1px solid #2a2d31;
+  border-radius: 10px;
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  text-align: center;
+}
+
+.red-light-green-light-screen .meta-title {
+  font-size: 12px;
+  color: #9aa0a6;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.red-light-green-light-screen .meta-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: #e5e7eb;
+}
+
+/* Game Controls */
+.red-light-green-light-screen .game-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.red-light-green-light-screen .btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.red-light-green-light-screen .btn-small {
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+.red-light-green-light-screen .btn-primary {
+  background: #4CAF50;
+  color: white;
+}
+
+.red-light-green-light-screen .btn-primary:hover:not(:disabled) {
+  background: #45a049;
+  transform: translateY(-1px);
+}
+
+.red-light-green-light-screen .btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.red-light-green-light-screen .btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
+.red-light-green-light-screen .btn-success {
+  background: #28a745;
+  color: white;
+}
+
+.red-light-green-light-screen .btn-success:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.red-light-green-light-screen .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Game Field Container */
+.red-light-green-light-screen .game-field-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 2px solid #2a2d31;
+}
+
+/* Preparation Screen */
+.preparation-screen {
+  text-align: center;
+  color: white;
+  max-width: 500px;
+}
+
+.preparation-screen h3 {
+  color: #4CAF50;
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.preparation-screen p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.preparation-screen ul {
+  text-align: left;
+  margin: 20px 0;
+  padding-left: 20px;
+}
+
+.preparation-screen li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.host-instruction {
+  background: rgba(255, 193, 7, 0.2);
+  border: 1px solid #FFC107;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 20px;
+  color: #FFC107;
+  font-weight: bold;
+}
+
+/* Results Screen */
+.results-screen {
+  text-align: center;
+  color: white;
+  max-width: 500px;
+}
+
+.results-screen h3 {
+  color: #4CAF50;
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.results-screen h4 {
+  font-size: 18px;
+  margin: 15px 0 10px 0;
+}
+
+.survivors-list {
+  background: rgba(76, 175, 80, 0.1);
+  border: 2px solid #4CAF50;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.survivors-list h4 {
+  color: #4CAF50;
+}
+
+.survivor-item {
+  background: rgba(76, 175, 80, 0.2);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 5px 0;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.eliminated-list {
+  background: rgba(244, 67, 54, 0.1);
+  border: 2px solid #f44336;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.eliminated-list h4 {
+  color: #f44336;
+}
+
+.eliminated-item {
+  background: rgba(244, 67, 54, 0.2);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 5px 0;
+  font-weight: bold;
+  color: #f44336;
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.no-winners {
+  background: rgba(255, 193, 7, 0.1);
+  border: 2px solid #FFC107;
+  border-radius: 10px;
+  padding: 20px;
+  color: #FFC107;
+}
+
+.no-winners h4 {
+  color: #FFC107;
+  margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .red-light-green-light-screen .game-content {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .red-light-green-light-screen .game-field-container {
+    order: -1;
+  }
+  
+  .preparation-screen,
+  .results-screen {
+    max-width: 100%;
+  }
+  
+  .preparation-screen h3,
+  .results-screen h3 {
+    font-size: 20px;
+  }
+  
+  .red-light-green-light-screen .meta-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Animation Effects */
+.red-light-green-light-screen .game-field-container {
+  animation: containerFadeIn 0.8s ease-out;
+}
+
+@keyframes containerFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.preparation-screen,
+.results-screen {
+  animation: contentSlideIn 0.6s ease-out;
+}
+
+@keyframes contentSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

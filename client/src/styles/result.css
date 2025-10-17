@@ -1,0 +1,27 @@
+/* Result screen styles (split from global styles.css) */
+.result-left { display: flex; flex-direction: column; gap: 16px; }
+.winner-banner { display: grid; justify-items: center; align-items: center; gap: 6px; padding: 16px; border: 1px solid #2a2d31; border-radius: 12px; background: linear-gradient(180deg, rgba(239,68,68,0.18) 0%, rgba(31,41,55,0.35) 100%); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+.winner-title { margin: 0; text-align: center; font-size: 2.2rem; font-weight: 900; letter-spacing: 0.5px; text-shadow: 0 0 18px rgba(255,107,107,0.35); color: #fff; }
+.winner-title.no-winner { color: #e5e7eb; text-shadow: 0 0 18px rgba(229,231,235,0.25); }
+.result-message.center { margin: 4px 0 0; text-align: center; color: #cbd5e1; }
+
+.result-meta-card, .result-details-card, .result-achievements-card { border: 1px solid #2a2d31; border-radius: 12px; background: #1b1c1f; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+.card-header h4 { margin: 0 0 8px; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; color: #e5e7eb; }
+.meta-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.meta-item { display: grid; grid-template-columns: 160px 1fr; gap: 8px; align-items: center; }
+.meta-label { font-size: 13px; color: #9aa0a6; }
+.meta-value { font-size: 15px; font-weight: 700; color: #e5e7eb; }
+
+.details-table { display: flex; flex-direction: column; gap: 6px; }
+.details-row { display: grid; grid-template-columns: 1.2fr 0.6fr 0.8fr 0.6fr 0.6fr; gap: 8px; align-items: center; border-bottom: 1px solid #2a2d31; padding: 6px 4px; }
+.details-row.details-header { font-weight: 700; color: #cbd5e1; border-bottom-color: #3a3d3f; }
+.details-row .col { font-size: 14px; }
+.col-accuracy, .col-alive, .col-deaths, .col-points { text-align: right; }
+.empty-row { padding: 8px; color: #9aa0a6; font-size: 13px; text-align: center; }
+
+.achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.achievement-item { border: 1px solid #2a2d31; border-radius: 10px; background: #202225; padding: 10px; }
+.ach-title { font-weight: 700; color: #e5e7eb; }
+.ach-desc { font-size: 13px; color: #cbd5e1; }
+
+.result-actions { display: flex; justify-content: center; margin-top: 8px; }

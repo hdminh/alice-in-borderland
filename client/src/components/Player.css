@@ -1,0 +1,218 @@
+/* Player Component Styles */
+.player {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.player.moving {
+  animation: playerWalk 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes playerWalk {
+  0% { transform: scale(1) rotate(-2deg); }
+  100% { transform: scale(1.05) rotate(2deg); }
+}
+
+/* Player Body */
+.player-body {
+  position: relative;
+  width: 100%;
+  height: 50px;
+}
+
+/* Head */
+.player-head {
+  width: 16px;
+  height: 16px;
+  background: #ffdbac;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid #333;
+}
+
+/* Torso */
+.player-torso {
+  width: 20px;
+  height: 20px;
+  background: #4a90e2;
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  border: 2px solid #333;
+}
+
+/* Arms */
+.player-arms {
+  position: absolute;
+  top: 18px;
+  width: 100%;
+}
+
+.arm {
+  width: 8px;
+  height: 16px;
+  background: #ffdbac;
+  position: absolute;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+.arm.left {
+  left: 6px;
+  transform: rotate(-10deg);
+}
+
+.arm.right {
+  right: 6px;
+  transform: rotate(10deg);
+}
+
+.player.moving .arm.left {
+  animation: armSwingLeft 0.5s ease-in-out infinite alternate;
+}
+
+.player.moving .arm.right {
+  animation: armSwingRight 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes armSwingLeft {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(-30deg); }
+}
+
+@keyframes armSwingRight {
+  0% { transform: rotate(10deg); }
+  100% { transform: rotate(30deg); }
+}
+
+/* Legs */
+.player-legs {
+  position: absolute;
+  top: 34px;
+  width: 100%;
+}
+
+.leg {
+  width: 8px;
+  height: 16px;
+  background: #2c3e50;
+  position: absolute;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+.leg.left {
+  left: 12px;
+}
+
+.leg.right {
+  right: 12px;
+}
+
+.player.moving .leg.left {
+  animation: legWalkLeft 0.5s ease-in-out infinite alternate;
+}
+
+.player.moving .leg.right {
+  animation: legWalkRight 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes legWalkLeft {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(20deg); }
+}
+
+@keyframes legWalkRight {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-20deg); }
+}
+
+/* Player Name */
+.player-name {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+  z-index: 20;
+}
+
+/* Dead Player */
+.player.dead {
+  opacity: 0.7;
+  filter: grayscale(100%);
+}
+
+.player.dead .player-body {
+  transform: rotate(90deg);
+  transition: transform 0.5s ease;
+}
+
+/* Death Effect */
+.death-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.blood-splatter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(220, 20, 60, 0.8) 0%, rgba(220, 20, 60, 0.3) 50%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: splatterAppear 0.3s ease-out;
+}
+
+.death-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #dc143c;
+  font-size: 24px;
+  font-weight: bold;
+  animation: deathTextAppear 0.5s ease-out 0.2s both;
+}
+
+@keyframes splatterAppear {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes deathTextAppear {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(360deg);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,590 @@
+/* Basic layout */
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%); color: #e4e6eb; min-height: 100vh; transition: background 1s ease; }
+.app { padding: 16px; }
+.screen { padding: 12px; }
+
+/* Legacy dynamic room backgrounds */
+body.room-1, body.room-2, body.room-3 { color: #2c3e50; }
+body.room-1 { background: linear-gradient(135deg, #ef4444 0%, #f59e0b 50%, #f1c40f 100%); }
+body.room-2 { background: linear-gradient(135deg, #ef4444 0%, #f59e0b 50%, #f1c40f 100%); }
+body.room-3 { background: linear-gradient(135deg, #ef4444 0%, #f59e0b 50%, #f1c40f 100%); }
+.app { padding: 16px; }
+.screen { padding: 12px; }
+
+/* Titles inspired by legacy */
+.game-title { font-size: 2.4rem; font-weight: 800; color: #ff6b6b; text-shadow: 0 0 20px rgba(255, 107, 107, 0.5); margin: 0; }
+.subtitle { font-size: 1.1rem; color: #4ecdc4; text-shadow: 0 0 10px rgba(78, 205, 196, 0.3); }
+.app { padding: 16px; }
+.screen { padding: 12px; }
+
+/* Buttons */
+button { background: #2b2d30; color: #e4e6eb; border: 1px solid #2a2d31; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn { border: 1px solid #2a2d31; background: #2b2d30; color: #e4e6eb; border-radius: 10px; padding: 8px 12px; cursor: pointer; transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.05s ease; }
+.btn:hover { background: #32343a; box-shadow: 0 6px 14px rgba(0,0,0,0.25); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: #ef4444; border-color: #b91c1c; color: #fff; }
+.btn-primary:hover { background: #f05252; }
+.btn-primary:active { background: #dc2626; }
+.btn-secondary { background: #374151; border-color: #2d3748; color: #e5e7eb; }
+.btn-danger { background: #ef4444; border-color: #b91c1c; color: #fff; }
+
+/* Create room modal fixed layout */
+.create-room-modal { width: 520px; min-height: 360px; max-height: 600px; display: flex; flex-direction: column; }
+.create-modal-body { display: flex; flex-direction: column; gap: 12px; flex: 1; align-items: center; text-align: center; }
+.section-title { font-size: 13px; color: #9aa0a6; font-weight: 600; text-align: center; }
+.privacy-select { display: flex; gap: 8px; justify-content: center; }
+.privacy-option { cursor: pointer; user-select: none; color: #cbd5e1; background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.25); }
+.privacy-option.selected { box-shadow: 0 0 0 2px rgba(255,255,255,0.15) inset; }
+.privacy-option.public.selected { color: #60a5fa; background: rgba(96,165,250,0.15); border-color: #3b82f6; }
+.privacy-option.private.selected { color: #f87171; background: rgba(248,113,113,0.15); border-color: #ef4444; }
+
+/* Password fixed block to avoid modal resizing */
+.field-block.password-block { min-height: 40px; display: flex; align-items: center; }
+.password-placeholder { height: 36px; border: 1px dashed #2a2d31; border-radius: 8px; opacity: 0.3; width: 100%; }
+
+/* Game mode grid */
+/* Game mode grid centered */
+.game-mode-grid { display: grid; grid-template-columns: 1fr; gap: 12px; justify-items: center; }
+.game-mode-option { border: 1px solid #2a2d31; border-radius: 8px; padding: 12px; text-align: center; background: #1b1c1f; cursor: pointer; }
+.game-mode-option:hover { background: #222329; }
+.game-mode-option.selected { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.25) inset; }
+
+/* Playing card badge for mode */
+.card-badge { width: 44px; height: 60px; border: 2px solid #2a2d31; border-radius: 6px; background: #f3f4f6; color: #111; display: grid; grid-template-rows: auto 1fr; align-items: center; justify-items: center; padding: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+.card-badge .card-rank { font-weight: 800; font-size: 16px; line-height: 1; }
+.card-badge .card-suit { font-size: 18px; }
+.card-badge.suit-black { color: #111; }
+.card-badge.suit-red { color: #b91c1c; }
+.card-badge.small { width: 36px; height: 50px; }
+
+/* Layout inside mode option */
+.game-mode-option { display: grid; grid-template-rows: auto 1fr; gap: 6px; text-align: center; }
+.mode-option-title { font-weight: 700; }
+.mode-option-card { display: flex; justify-content: center; align-items: center; }
+
+/* Header blocks */
+.room-header, .game-header, .result-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+/* Mode box combines mode name and change button */
+.mode-box { border: 1px solid #4b4f57; background: linear-gradient(180deg, #262a30 0%, #22262c 100%); border-radius: 10px; padding: 6px 10px; display: inline-flex; box-shadow: 0 6px 14px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04); transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.mode-box:hover { border-color: #5a5f68; box-shadow: 0 8px 18px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.05); }
+.room-header.header-split .mode-box { margin-top: 6px; }
+.mode-row { display: flex; align-items: center; gap: 10px; }
+.mode-name { font-weight: 700; color: #e5e7eb; letter-spacing: 0.2px; }
+.mode-box .btn.btn-secondary.btn-small { font-size: 12px; line-height: 1; padding: 6px 8px; height: auto; border-color: #3a3d42; background: #2b2e34; color: #e5e7eb; }
+.mode-box .btn.btn-secondary.btn-small:hover { background: #32353c; border-color: #5a5f68; }
+.room-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.room-form { background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; display: grid; gap: 10px; }
+.form-row { display: grid; gap: 6px; }
+.form-row label { font-size: 12px; color: #bbb; }
+.form-row input { background: #1f1f1f; border: 1px solid #333; border-radius: 6px; padding: 8px 10px; color: #eee; }
+.radio-group { display: flex; gap: 12px; align-items: center; }
+.room-form .btn { padding: 8px 12px; border-radius: 10px; }
+.room-form .btn:hover { filter: brightness(1.05); }
+@media (max-width: 800px) { .room-actions { grid-template-columns: 1fr; } }
+.waiting-content, .game-content, .result-content { display: flex; gap: 16px; align-items: flex-start; }
+.waiting-main, .game-main { flex: 1; }
+
+/* Players grid */
+.players-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.player-card, .game-player { border: 1px solid #2a2d31; border-radius: 8px; padding: 8px; background: #1b1c1f; }
+.player-card.host { border-color: #eab308; }
+.game-player.alive { border-color: #10b981; }
+.game-player.dead { border-color: #ef4444; }
+
+/* Doors */
+.doors-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+.doors-container.disabled { opacity: 0.6; /* pointer-events: none; */ }
+.door { border: 1px solid #2a2d31; border-radius: 8px; padding: 12px; background: #1b1c1f; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.door.selected { box-shadow: 0 0 0 2px #3b82f6 inset; }
+.door.correct { border-color: #10b981; }
+.door.wrong { border-color: #ef4444; }
+.door .door-icon { font-size: 24px; }
+.door .door-hint { font-size: 14px; color: #9aa0a6; }
+.door.you-survive { background: #102a1f; }
+.door.you-dead { background: #2a1111; }
+
+/* Spectator choices */
+.spectator-choices { margin-top: 12px; border: 1px solid #2a2d31; border-radius: 8px; padding: 8px; background: #1b1c1f; }
+.spectator-choice { display: flex; justify-content: space-between; border-bottom: 1px solid #2a2d31; padding: 6px 0; }
+.spectator-choice:last-child { border-bottom: none; }
+
+/* moved to styles/chat.css */
+
+/* moved to styles/room-list.css */
+
+/* Legacy-like waiting room header */
+.room-info { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.room-code-display { display: flex; align-items: center; gap: 10px; background: rgba(255, 107, 107, 0.18); padding: 12px 20px; border-radius: 12px; border: 2px solid #ff6b6b; font-size: 1.1rem; font-weight: 700; box-shadow: 0 6px 16px rgba(255,107,107,0.2); }
+.current-room-code { color: #ff6b6b; font-size: 1.2rem; letter-spacing: 2px; font-weight: 800; }
+/* Code button hover and tooltip */
+.room-code-display .code-button { background: transparent; border: none; padding: 0; margin: 0; color: #ff6b6b; font-size: 1.2rem; letter-spacing: 2px; font-weight: 800; cursor: pointer; border-radius: 6px; position: relative; }
+.room-code-display .code-button:hover { text-decoration: underline; }
+.room-code-display .code-button:disabled { opacity: 0.6; cursor: not-allowed; }
+.room-code-display .code-button:hover::after { content: 'nhấn để copy'; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; font-size: 11px; padding: 4px 6px; border-radius: 6px; margin-top: 6px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+.btn-copy { background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 6px; border-radius: 6px; transition: all 0.2s ease; color: #fff; }
+.btn-copy:hover { background: rgba(255, 255, 255, 0.12); transform: scale(1.05); }
+.player-count-info { font-size: 1rem; color: #4ecdc4; }
+.players-badge { font-size: 0.95rem; color: #4ecdc4; background: rgba(78,205,196,0.15); border: 1px solid rgba(78,205,196,0.45); border-radius: 8px; padding: 2px 8px; }
+.room-controls { display: flex; justify-content: center; gap: 16px; margin-bottom: 12px; }
+
+/* Align emoji popup to chat panel inner edges */
+.emoji-popup { left: 0; right: 0; bottom: calc(100% + 8px); width: auto; }
+
+/* moved to styles/common-area.css, styles/ranking.css, and styles/room-info-panel.css */
+
+/* moved to styles/chat.css */
+
+/* Left areas */
+.left-area { flex: 1; }
+.game-content { display: flex; gap: 16px; align-items: flex-start; }
+/* moved waiting-content & result-content to dedicated CSS files */
+/* moved waiting-left .players-grid to styles/waiting.css */
+
+/* Waiting screen polish */
+.waiting-left .room-info-panel { margin-bottom: 16px; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); border-color: #2a2d31; }
+.waiting-left .room-header h2 { margin: 0 0 8px; font-size: 20px; color: #e5e7eb; letter-spacing: 0.5px; }
+.waiting-left .room-info { gap: 12px; }
+.waiting-left .room-code-display { justify-content: center; }
+.waiting-left .player-count-info { text-align: center; }
+.waiting-left .room-controls { margin: 16px 0; gap: 12px; }
+.waiting-left .players-grid { gap: 12px; }
+.waiting-left .player-card { transition: box-shadow 0.2s ease, transform 0.1s ease; }
+.waiting-left .player-card:hover { box-shadow: 0 6px 14px rgba(0,0,0,0.25); transform: translateY(-1px); }
+
+
+/* Game header & info (legacy-like) */
+.game-header { text-align: center; margin-bottom: 24px; }
+.game-header h2 { font-size: 2.2rem; color: #ff6b6b; margin-bottom: 12px; }
+body.room-1 .game-header h2,
+body.room-2 .game-header h2,
+body.room-3 .game-header h2 { color: #1a1a1a; text-shadow: 0 0 15px rgba(255, 255, 255, 0.8); }
+.game-info { display: flex; justify-content: center; gap: 40px; font-size: 1.1rem; }
+body.room-1 .game-info, body.room-2 .game-info, body.room-3 .game-info { color: #2c3e50; }
+.game-controls { display: flex; justify-content: center; margin-top: 12px; gap: 8px; }
+.btn-small { padding: 8px 16px; font-size: 0.9rem; }
+
+/* Spectator view */
+.spectator-view { background: rgba(231, 76, 60, 0.1); border: 2px solid #e74c3c; border-radius: 15px; padding: 16px; margin-top: 16px; text-align: center; }
+.spectator-view h4 { color: #e74c3c; margin-bottom: 8px; }
+.spectator-view p { color: #ffffff; margin-bottom: 12px; opacity: 0.85; }
+body.room-1 .spectator-view p, body.room-2 .spectator-view p, body.room-3 .spectator-view p { color: #2c3e50; }
+
+/* Countdown bar styles */
+.countdown-block { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; margin: 8px auto 0; max-width: 520px; }
+.countdown { position: relative; height: 10px; background: rgba(255,255,255,0.12); border: 1px solid #2a2d31; border-radius: 999px; overflow: hidden; }
+.countdown-bar { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444); transition: width 0.3s ease; box-shadow: 0 0 10px rgba(239,68,68,0.25); }
+.countdown-text { font-size: 13px; color: #e5e7eb; font-weight: 700; }
+body.room-1 .countdown-text, body.room-2 .countdown-text, body.room-3 .countdown-text { color: #1f2937; }
+
+/* Door status and effects */
+.door-status { font-weight: 700; }
+.door.correct { border-color: #10b981; box-shadow: 0 0 14px rgba(16,185,129,0.35); }
+.door.wrong { border-color: #ef4444; box-shadow: 0 0 14px rgba(239,68,68,0.35); }
+.door.you-survive .door-status { color: #10b981; }
+.door.you-dead .door-status { color: #ef4444; }
+/* Simple modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+.modal { background: #1b1c1f; border: 1px solid #2a2d31; border-radius: 10px; padding: 16px; width: min(480px, 92vw); color: #e4e6eb; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+.modal-header { font-weight: 600; margin-bottom: 8px; }
+.create-room-modal .modal-header, .change-mode-modal .modal-header, .info-modal .modal-header { text-align: center; background: rgba(239,68,68,0.18); border-bottom: 1px solid #ef4444; color: #fff; padding: 12px; border-radius: 12px; margin-bottom: 16px; }
+.modal-body { margin-bottom: 12px; line-height: 1.5; }
+.info-modal .modal-body { text-align: center; }
+/* Modal actions pinned to bottom */
+.modal-actions { margin-top: auto; display: flex; justify-content: center; gap: 8px; }
+.btn-small { font-size: 12px; }
+
+/* Room list */
+.room-list { display: flex; flex-direction: column; gap: 8px; }
+.room-item { display: flex; justify-content: space-between; align-items: center; border: 1px solid #2a2d31; border-radius: 8px; padding: 8px; background: #1b1c1f; }
+.room-item .room-info { display: flex; gap: 12px; align-items: center; }
+.room-code { display: flex; gap: 8px; align-items: center; }
+.copy-btn { background: #374151; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.copy-btn:hover { background: #4b5563; }
+.privacy-badge { font-size: 12px; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.08); color: #e5e7eb; }
+.error-text { color: #ef4444; font-size: 13px; background: rgba(239,68,68,0.1); padding: 6px 10px; border-radius: 6px; }
+
+/* Legacy-like waiting room header */
+.room-info { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.room-code-display { display: flex; align-items: center; gap: 10px; background: rgba(255, 107, 107, 0.18); padding: 12px 20px; border-radius: 12px; border: 2px solid #ff6b6b; font-size: 1.1rem; font-weight: 700; box-shadow: 0 6px 16px rgba(255,107,107,0.2); }
+.current-room-code { color: #ff6b6b; font-family: 'Courier New', monospace; font-size: 1.2rem; letter-spacing: 2px; }
+.btn-copy { background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 6px; border-radius: 6px; transition: all 0.2s ease; color: #fff; }
+.btn-copy:hover { background: rgba(255, 255, 255, 0.12); transform: scale(1.05); }
+.player-count-info { font-size: 1rem; color: #4ecdc4; }
+.room-controls { display: flex; justify-content: center; gap: 16px; margin-bottom: 12px; }
+
+/* Align emoji popup to chat panel inner edges */
+.emoji-popup { left: 0; right: 0; bottom: calc(100% + 8px); width: auto; }
+
+/* Make chat panel position similar to legacy */
+/* Removed to avoid conflicting styles causing layout inconsistency */
+/* .chat-panel { position: fixed; right: 16px; bottom: 16px; width: 320px; } */
+.ranking-row-header { font-weight: 700; background: rgba(255,255,255,0.02); }
+.ranking-row-header .col { font-size: 13px; color: #9ca3af; font-weight: 700; }
+.ranking-row { display: grid; grid-template-columns: 1fr 80px; gap: 8px; align-items: center; border-bottom: 1px solid #2a2d31; padding: 6px 4px; }
+.ranking-row .col { font-size: 14px; }
+.ranking-row .col.col-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ranking-row .col.col-points { text-align: right; font-weight: 700; }
+.ranking-row.alive { color: #10b981; }
+.ranking-row.dead { color: #ef4444; }
+.col { font-size: 12px; }
+.col-name { font-size: 12px; }
+
+/* Remove fixed position for chat to fit right column */
+.chat-panel { position: static; width: auto; }
+.chat-messages { height: 240px; }
+
+/* Left areas */
+.left-area { flex: 1; }
+.waiting-content, .game-content, .result-content { display: flex; gap: 16px; align-items: flex-start; }
+.waiting-left .players-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+
+/* Waiting screen polish */
+.waiting-left .room-info-panel { margin-bottom: 16px; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); border-color: #2a2d31; }
+.waiting-left .room-header h2 { margin: 0 0 8px; font-size: 20px; color: #e5e7eb; letter-spacing: 0.5px; }
+.waiting-left .room-info { gap: 12px; }
+.waiting-left .room-code-display { justify-content: center; }
+.waiting-left .player-count-info { text-align: center; }
+.waiting-left .room-controls { margin: 16px 0; gap: 12px; }
+.waiting-left .players-grid { gap: 12px; }
+.waiting-left .player-card { transition: box-shadow 0.2s ease, transform 0.1s ease; }
+.waiting-left .player-card:hover { box-shadow: 0 6px 14px rgba(0,0,0,0.25); transform: translateY(-1px); }
+
+
+/* Game header & info (legacy-like) */
+.game-header { text-align: center; margin-bottom: 24px; }
+.game-header h2 { font-size: 2.2rem; color: #ff6b6b; margin-bottom: 12px; }
+body.room-1 .game-header h2,
+body.room-2 .game-header h2,
+body.room-3 .game-header h2 { color: #1a1a1a; text-shadow: 0 0 15px rgba(255, 255, 255, 0.8); }
+.game-info { display: flex; justify-content: center; gap: 40px; font-size: 1.1rem; }
+body.room-1 .game-info, body.room-2 .game-info, body.room-3 .game-info { color: #2c3e50; }
+.game-controls { display: flex; justify-content: center; margin-top: 12px; gap: 8px; }
+.btn-small { padding: 8px 16px; font-size: 0.9rem; }
+
+/* Spectator view */
+.spectator-view { background: rgba(231, 76, 60, 0.1); border: 2px solid #e74c3c; border-radius: 15px; padding: 16px; margin-top: 16px; text-align: center; }
+.spectator-view h4 { color: #e74c3c; margin-bottom: 8px; }
+.spectator-view p { color: #ffffff; margin-bottom: 12px; opacity: 0.85; }
+body.room-1 .spectator-view p, body.room-2 .spectator-view p, body.room-3 .spectator-view p { color: #2c3e50; }
+
+/* Door status and effects */
+.door-status { font-weight: 700; }
+.door.correct { border-color: #10b981; box-shadow: 0 0 14px rgba(16,185,129,0.35); }
+.door.wrong { border-color: #ef4444; box-shadow: 0 0 14px rgba(239,68,68,0.35); }
+.door.you-survive .door-status { color: #10b981; }
+.door.you-dead .door-status { color: #ef4444; }
+/* Glow animation for legacy title */
+@keyframes glowTitle { from { text-shadow: 0 0 20px rgba(255, 107, 107, 0.5); } to { text-shadow: 0 0 30px rgba(255, 107, 107, 0.8), 0 0 40px rgba(255, 107, 107, 0.3); } }
+.game-title { animation: glowTitle 2s ease-in-out infinite alternate; }
+.question-area { background: rgba(255,255,255,0.08); border: 1px solid rgba(78,205,196,0.35); border-radius: 12px; padding: 12px; margin-bottom: 8px; backdrop-filter: blur(6px); }
+.door .door-icon { font-size: 32px; }
+.door .door-hint { font-size: 14px; color: #a0f0e8; }
+.players-status { margin-top: 12px; }
+.players-status h4 { margin: 0 0 8px; color: #4ecdc4; }
+.game-player.waiting { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+.waiting-message { margin-top: 12px; color: #a94442; font-style: italic; font-size: 0.95rem; }
+
+/* Waiting players grid 20 slots */
+.waiting-left .players-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.player-slot { border: 2px solid #2a2d31; border-radius: 12px; padding: 12px; background: #1b1c1f; min-height: 80px; display: flex; flex-direction: column; justify-content: center; }
+.player-slot.host { border-color: #eab308; }
+.player-slot.filled .player-name-highlight { font-weight: 700; font-size: 1.05rem; color: #e5e7eb; }
+.player-slot.filled .player-role { margin-top: 6px; font-size: 0.85rem; color: #9aa0a6; }
+.player-slot.empty { display: flex; align-items: center; justify-content: center; gap: 8px; color: #9aa0a6; }
+.player-slot .empty-icon { font-size: 1.4rem; color: #6b7280; }
+.player-slot .slot-number { font-size: 0.85rem; color: #6b7280; }
+.waiting-left .player-slot.me { border-color: #eab308; box-shadow: 0 0 12px rgba(234, 179, 8, 0.25); }
+.waiting-left .player-role { margin-top: 6px; font-size: 0.82rem; }
+.waiting-left .player-role.role-host { color: #ef4444; }
+.waiting-left .player-role.role-player { color: #10b981; }
+.player-slot.empty { display: flex; align-items: center; justify-content: center; gap: 8px; color: #9aa0a6; }
+.player-slot .empty-icon { font-size: 1.4rem; color: #6b7280; }
+.player-slot .slot-number { font-size: 0.85rem; color: #6b7280; }
+.empty-room-hint { color: #9aa0a6; opacity: 0.75; font-size: 0.95rem; padding: 8px 2px; }
+.player-slot .empty-icon { font-size: 1.4rem; color: #6b7280; }
+.player-slot .slot-number { font-size: 0.85rem; color: #6b7280; }
+@media (max-width: 720px) {
+  .waiting-left .players-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 540px) {
+  .waiting-left .players-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Password input full width */
+.password-block { width: 100%; }
+.password-block .input-field { width: 100%; }
+.input-field { background: #202225; color: #e4e6eb; border: 1px solid #2a2d31; border-radius: 8px; padding: 10px 12px; outline: none; }
+.input-field:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.25); }
+
+/* moved to styles/room-list.css */
+
+/* State badge */
+.state { border: 1px solid #2a2d31; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+.state.waiting { color: #4ecdc4; border-color: #3aa69e; background: rgba(78,205,196,0.15); }
+.state.playing { color: #f39c12; border-color: #c77f0e; background: rgba(243,156,18,0.15); }
+.state.result { color: #10b981; border-color: #0c8c67; background: rgba(16,185,129,0.15); }
+.state.unknown { color: #9ca3af; border-color: #4b5563; background: rgba(156,163,175,0.12); }
+
+/* Privacy badge */
+.privacy { border: 1px solid #2a2d31; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
+.privacy.public { color: #60a5fa; background: rgba(96,165,250,0.15); border-color: #3b82f6; }
+.privacy.private { color: #f87171; background: rgba(248,113,113,0.15); border-color: #ef4444; }
+
+/* Players count */
+.room-meta .players { color: #e5e7eb; font-weight: 600; }
+
+/* Host info */
+.room-meta .host { color: #e5e7eb; font-weight: 600; }
+.room-meta .host .host-name { color: #fbbf24; font-weight: 700; }
+
+
+
+/* Game mode single option styling */ /* Game mode square option */
+.game-mode-grid { display: grid; grid-template-columns: 1fr; gap: 12px; justify-items: center; }
+.game-mode-option { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border: 1px solid #2a2d31; border-radius: 10px; background: #1b1c1f; cursor: pointer; }
+.game-mode-option:hover { background: #222329; }
+.game-mode-option.selected { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.25) inset; }
+
+/* State badge */
+.state { border: 1px solid #2a2d31; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+.state.waiting { color: #4ecdc4; border-color: #3aa69e; background: rgba(78,205,196,0.15); }
+.state.playing { color: #f39c12; border-color: #c77f0e; background: rgba(243,156,18,0.15); }
+.state.result { color: #10b981; border-color: #0c8c67; background: rgba(16,185,129,0.15); }
+.state.unknown { color: #9ca3af; border-color: #4b5563; background: rgba(156,163,175,0.12); }
+
+/* Privacy badge */
+.privacy { border: 1px solid #2a2d31; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
+.privacy.public { color: #60a5fa; background: rgba(96,165,250,0.15); border-color: #3b82f6; }
+.privacy.private { color: #f87171; background: rgba(248,113,113,0.15); border-color: #ef4444; }
+
+/* Players count */
+.room-meta .players { color: #e5e7eb; font-weight: 600; }
+
+/* Host info */
+.room-meta .host { color: #e5e7eb; font-weight: 600; }
+.room-meta .host .host-name { color: #fbbf24; font-weight: 700; }
+
+/* Buttons focus and hover polish */
+.btn:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.35); }
+.btn-secondary:hover { background: #445063; }
+
+/* Inputs focus ring */
+.form-row input:focus, .chat-input-row input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.3); }
+
+/* Improve mode row right under "Phòng chờ" */
+.room-info-panel .room-header > h2 + div { background: rgba(255,255,255,0.04); border: 1px solid #2a2d31; border-radius: 10px; padding: 6px 10px; }
+.room-info-panel .room-header > h2 + div .btn-small { padding: 6px 10px; }
+
+/* Split header layout: left = title + mode, right = code + count */
+.room-header.header-split { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-bottom: 0; }
+.room-header.header-split .header-left h2 { margin: 0; }
+.room-header.header-split .mode-row { margin-top: 0; }
+.room-header.header-split .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.room-header.header-split .room-code-display { justify-content: center; align-items: center; padding: 10px 16px; min-height: 40px; }
+.room-header.header-split .room-code-display .code-button, .room-header.header-split .room-code-display .privacy-badge, .room-header.header-split .room-code-display .players-badge { display: inline-flex; align-items: center; justify-content: center; line-height: 1; height: 32px; padding: 0 10px; border-radius: 8px; }
+
+/* Waiting room player slots */
+.players-grid .player-slot { border: 1px solid #2a2d31; border-radius: 10px; padding: 10px; background: #1b1c1f; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; min-height: 100px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.players-grid .player-slot.filled { border-color: #374151; }
+.players-grid .player-slot.filled.me { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.35) inset; }
+.players-grid .player-slot.empty { background: #151618; color: #9aa0a6; border-style: dashed; }
+.players-grid .player-slot .empty-icon { font-size: 20px; opacity: 0.6; }
+.players-grid .player-slot .slot-number { font-size: 11px; opacity: 0.7; }
+.player-name-highlight { font-weight: 700; color: #e5e7eb; text-align: center; }
+.player-role { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
+.player-role.role-host { background: rgba(234,179,8,0.15); color: #fde047; border: 1px solid rgba(234,179,8,0.5); }
+.player-role.role-player { background: rgba(96,165,250,0.12); color: #93c5fd; border: 1px solid rgba(96,165,250,0.4); }
+
+/* Room code pill hover and copy */
+.btn-copy { transition: transform 0.12s ease, background 0.2s ease; }
+.btn-copy:active { transform: scale(0.98); }
+
+/* Modal polish for change mode */
+.modal .game-mode-grid { grid-template-columns: 1fr; }
+.change-mode-modal .modal-header { text-align: center; background: rgba(239,68,68,0.18); border-bottom: 1px solid #ef4444; color: #fff; padding: 12px; border-radius: 12px; margin-bottom: 16px; }
+.modal .game-mode-option { transition: background 0.2s ease, box-shadow 0.2s ease; }
+.modal .game-mode-option:hover { box-shadow: 0 6px 14px rgba(0,0,0,0.25); }
+
+/* Room list */
+.room-list { display: flex; flex-direction: column; gap: 8px; }
+.room-item { display: flex; justify-content: space-between; align-items: center; border: 1px solid #2a2d31; border-radius: 8px; padding: 8px; background: #1b1c1f; }
+.room-item .room-info { display: flex; gap: 12px; align-items: center; }
+.room-code { display: flex; gap: 8px; align-items: center; }
+.copy-btn { background: #374151; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.copy-btn:hover { background: #4b5563; }
+.privacy-badge { font-size: 12px; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.08); color: #e5e7eb; }
+.error-text { color: #ef4444; font-size: 13px; background: rgba(239,68,68,0.1); padding: 6px 10px; border-radius: 6px; }
+
+/* Legacy-like waiting room header */
+.room-info { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.room-code-display { display: flex; align-items: center; gap: 10px; background: rgba(255, 107, 107, 0.18); padding: 12px 20px; border-radius: 12px; border: 2px solid #ff6b6b; font-size: 1.1rem; font-weight: 700; box-shadow: 0 6px 16px rgba(255,107,107,0.2); }
+.current-room-code { color: #ff6b6b; font-family: 'Courier New', monospace; font-size: 1.2rem; letter-spacing: 2px; }
+.btn-copy { background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 6px; border-radius: 6px; transition: all 0.2s ease; color: #fff; }
+.btn-copy:hover { background: rgba(255, 255, 255, 0.12); transform: scale(1.05); }
+.player-count-info { font-size: 1rem; color: #4ecdc4; }
+.room-controls { display: flex; justify-content: center; gap: 16px; margin-bottom: 12px; }
+
+/* Align emoji popup to chat panel inner edges */
+.emoji-popup { left: 0; right: 0; bottom: calc(100% + 8px); width: auto; }
+
+/* Make chat panel position similar to legacy */
+/* Removed to avoid conflicting styles causing layout inconsistency */
+/* .chat-panel { position: fixed; right: 16px; bottom: 16px; width: 320px; } */
+.ranking-row-header { font-weight: 700; background: rgba(255,255,255,0.02); }
+.ranking-row-header .col { font-size: 13px; color: #9ca3af; font-weight: 700; }
+.ranking-row { display: grid; grid-template-columns: 1fr 80px; gap: 8px; align-items: center; border-bottom: 1px solid #2a2d31; padding: 6px 4px; }
+.ranking-row .col { font-size: 14px; }
+.ranking-row .col.col-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ranking-row .col.col-points { text-align: right; font-weight: 700; }
+.ranking-row.alive { color: #10b981; }
+.ranking-row.dead { color: #ef4444; }
+.col { font-size: 12px; }
+.col-name { font-size: 12px; }
+
+/* Remove fixed position for chat to fit right column */
+.chat-panel { position: static; width: auto; }
+.chat-messages { height: 240px; }
+
+/* Left areas */
+.left-area { flex: 1; }
+.waiting-content, .game-content, .result-content { display: flex; gap: 16px; align-items: flex-start; }
+.waiting-left .players-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+
+/* Waiting screen polish */
+.waiting-left .room-info-panel { margin-bottom: 16px; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); border-color: #2a2d31; }
+.waiting-left .room-header h2 { margin: 0 0 8px; font-size: 20px; color: #e5e7eb; letter-spacing: 0.5px; }
+.waiting-left .room-info { gap: 12px; }
+.waiting-left .room-code-display { justify-content: center; }
+.waiting-left .player-count-info { text-align: center; }
+.waiting-left .room-controls { margin: 16px 0; gap: 12px; }
+.waiting-left .players-grid { gap: 12px; }
+.waiting-left .player-card { transition: box-shadow 0.2s ease, transform 0.1s ease; }
+.waiting-left .player-card:hover { box-shadow: 0 6px 14px rgba(0,0,0,0.25); transform: translateY(-1px); }
+
+
+/* Game header & info (legacy-like) */
+.game-header { text-align: center; margin-bottom: 24px; }
+.game-header h2 { font-size: 2.2rem; color: #ff6b6b; margin-bottom: 12px; }
+body.room-1 .game-header h2,
+body.room-2 .game-header h2,
+body.room-3 .game-header h2 { color: #1a1a1a; text-shadow: 0 0 15px rgba(255, 255, 255, 0.8); }
+.game-info { display: flex; justify-content: center; gap: 40px; font-size: 1.1rem; }
+body.room-1 .game-info, body.room-2 .game-info, body.room-3 .game-info { color: #2c3e50; }
+.game-controls { display: flex; justify-content: center; margin-top: 12px; gap: 8px; }
+.btn-small { padding: 8px 16px; font-size: 0.9rem; }
+
+/* Spectator view */
+.spectator-view { background: rgba(231, 76, 60, 0.1); border: 2px solid #e74c3c; border-radius: 15px; padding: 16px; margin-top: 16px; text-align: center; }
+.spectator-view h4 { color: #e74c3c; margin-bottom: 8px; }
+.spectator-view p { color: #ffffff; margin-bottom: 12px; opacity: 0.85; }
+body.room-1 .spectator-view p, body.room-2 .spectator-view p, body.room-3 .spectator-view p { color: #2c3e50; }
+
+/* Door status and effects */
+.door-status { font-weight: 700; }
+.door.correct { border-color: #10b981; box-shadow: 0 0 14px rgba(16,185,129,0.35); }
+.door.wrong { border-color: #ef4444; box-shadow: 0 0 14px rgba(239,68,68,0.35); }
+.door.you-survive .door-status { color: #10b981; }
+.door.you-dead .door-status { color: #ef4444; }
+/* Glow animation for legacy title */
+@keyframes glowTitle { from { text-shadow: 0 0 20px rgba(255, 107, 107, 0.5); } to { text-shadow: 0 0 30px rgba(255, 107, 107, 0.8), 0 0 40px rgba(255, 107, 107, 0.3); } }
+.game-title { animation: glowTitle 2s ease-in-out infinite alternate; }
+.question-area { background: rgba(255,255,255,0.08); border: 1px solid rgba(78,205,196,0.35); border-radius: 12px; padding: 12px; margin-bottom: 8px; backdrop-filter: blur(6px); }
+.door .door-icon { font-size: 32px; }
+.door .door-hint { font-size: 14px; color: #a0f0e8; }
+.players-status { margin-top: 12px; }
+.players-status h4 { margin: 0 0 8px; color: #4ecdc4; }
+.game-player.waiting { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+.waiting-message { margin-top: 12px; color: #a94442; font-style: italic; font-size: 0.95rem; }
+
+/* Waiting players grid 20 slots */
+.waiting-left .players-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.player-slot { border: 2px solid #2a2d31; border-radius: 12px; padding: 12px; background: #1b1c1f; min-height: 80px; display: flex; flex-direction: column; justify-content: center; }
+.player-slot.host { border-color: #eab308; }
+.player-slot.filled .player-name-highlight { font-weight: 700; font-size: 1.05rem; color: #e5e7eb; }
+.player-slot.filled .player-role { margin-top: 6px; font-size: 0.85rem; color: #9aa0a6; }
+.player-slot.empty { display: flex; align-items: center; justify-content: center; gap: 8px; color: #9aa0a6; }
+.player-slot .empty-icon { font-size: 1.4rem; color: #6b7280; }
+.player-slot .slot-number { font-size: 0.85rem; color: #6b7280; }
+.waiting-left .player-slot.me { border-color: #eab308; box-shadow: 0 0 12px rgba(234, 179, 8, 0.25); }
+.waiting-left .player-role { margin-top: 6px; font-size: 0.82rem; }
+.waiting-left .player-role.role-host { color: #ef4444; }
+.waiting-left .player-role.role-player { color: #10b981; }
+.player-slot.empty { display: flex; align-items: center; justify-content: center; gap: 8px; color: #9aa0a6; }
+.player-slot .empty-icon { font-size: 1.4rem; color: #6b7280; }
+.player-slot .slot-number { font-size: 0.85rem; color: #6b7280; }
+.empty-room-hint { color: #9aa0a6; opacity: 0.75; font-size: 0.95rem; padding: 8px 2px; }
+.player-slot .empty-icon { font-size: 1.4rem; color: #6b7280; }
+.player-slot .slot-number { font-size: 0.85rem; color: #6b7280; }
+@media (max-width: 720px) {
+  .waiting-left .players-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 540px) {
+  .waiting-left .players-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Password input full width */
+.password-block { width: 100%; }
+.password-block .input-field { width: 100%; }
+.input-field { background: #202225; color: #e4e6eb; border: 1px solid #2a2d31; border-radius: 8px; padding: 10px 12px; outline: none; }
+.input-field:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.25); }
+
+/* Room list horizontal cards */
+.room-list.room-list-horizontal { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.room-card { border: 1px solid #2a2d31; border-radius: 10px; background: #1b1c1f; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.room-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.room-card-title { display: flex; flex-direction: column; gap: 4px; }
+.room-card-title .room-code-title { font-size: 16px; }
+.room-card-title .room-host { color: #e5e7eb; }
+.room-card-title .host-name { color: #fbbf24; font-weight: 700; }
+.room-card-title .room-players { color: #9ca3af; font-size: 13px; font-weight: 700; }
+.room-card-right { display: flex; align-items: center; gap: 6px; }
+.room-card-header .room-code-title { color: #ff6b6b; text-shadow: 0 0 8px rgba(255, 107, 107, 0.4); font-weight: 800; letter-spacing: 1px; }
+.room-card-body { display: flex; }
+.room-meta { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
+.room-card-actions { display: flex; justify-content: flex-end; }
+
+/* State badge */
+.state { border: 1px solid #2a2d31; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+.state.waiting { color: #4ecdc4; border-color: #3aa69e; background: rgba(78,205,196,0.15); }
+.state.playing { color: #f39c12; border-color: #c77f0e; background: rgba(243,156,18,0.15); }
+.state.result { color: #10b981; border-color: #0c8c67; background: rgba(16,185,129,0.15); }
+.state.unknown { color: #9ca3af; border-color: #4b5563; background: rgba(156,163,175,0.12); }
+
+/* Privacy badge */
+.privacy { border: 1px solid #2a2d31; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
+.privacy.public { color: #60a5fa; background: rgba(96,165,250,0.15); border-color: #3b82f6; }
+.privacy.private { color: #f87171; background: rgba(248,113,113,0.15); border-color: #ef4444; }
+
+/* Players count */
+.room-meta .players { color: #e5e7eb; font-weight: 600; }
+
+/* Host info */
+.room-meta .host { color: #e5e7eb; font-weight: 600; }
+.room-meta .host .host-name { color: #fbbf24; font-weight: 700; }
+
+/* Game mode single option styling */ /* Game mode square option */
+.game-mode-grid { display: grid; grid-template-columns: 1fr; gap: 12px; justify-items: center; }
+.game-mode-option { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border: 1px solid #2a2d31; border-radius: 10px; background: #1b1c1f; cursor: pointer; }
+.game-mode-option:hover { background: #222329; }
+.game-mode-option.selected { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.25) inset; }
+
+/* State badge */
+.state { border: 1px solid #2a2d31; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+.state.waiting { color: #4ecdc4; border-color: #3aa69e; background: rgba(78,205,196,0.15); }
+.state.playing { color: #f39c12; border-color: #c77f0e; background: rgba(243,156,18,0.15); }
+.state.result { color: #10b981; border-color: #0c8c67; background: rgba(16,185,129,0.15); }
+.state.unknown { color: #9ca3af; border-color: #4b5563; background: rgba(156,163,175,0.12); }
+
+/* Privacy badge */
+.privacy { border: 1px solid #2a2d31; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
+.privacy.public { color: #60a5fa; background: rgba(96,165,250,0.15); border-color: #3b82f6; }
+.privacy.private { color: #f87171; background: rgba(248,113,113,0.15); border-color: #ef4444; }
+
+/* Players count */
+.room-meta .players { color: #e5e7eb; font-weight: 600; }
+
+/* Host info */
+.room-meta .host { color: #e5e7eb; font-weight: 600; }
+.room-meta .host .host-name { color: #fbbf24; font-weight: 700; }

@@ -1109,6 +1109,45 @@ function initChatFeature(socket, gameRoom) {
     const resultEls = getResultEls();
 
     // Append message to any chat panel that exists
+    const panels = [
+        { panel: document.querySelector('#waiting-room .chat-panel'), els: waitingEls },
+        { panel: document.querySelector('#game-screen .chat-panel'), els: gameEls },
+        { panel: document.querySelector('#result-screen .chat-panel'), els: resultEls },
+    ];
+
+    // per-panel unread and toggle setup
+    panels.forEach(({ panel, els }) => {
+        if (!panel) return;
+        const toggleBtn = panel.querySelector('.chat-toggle');
+        const unreadDot = panel.querySelector('.unread-dot');
+        const messagesEl = els.messagesEl;
+        if (!toggleBtn || !messagesEl) return;
+
+        // init visual state
+        toggleBtn.textContent = panel.classList.contains('collapsed') ? '□' : '_';
+
+        // state
+        panel._collapsed = panel._collapsed ?? panel.classList.contains('collapsed');
+        panel._unreadCount = panel._unreadCount ?? 0;
+
+        // toggle behavior
+        toggleBtn.addEventListener('click', () => {
+            panel._collapsed = !panel._collapsed;
+            panel.classList.toggle('collapsed', panel._collapsed);
+            toggleBtn.textContent = panel._collapsed ? '□' : '_';
+            if (!panel._collapsed) {
+                // opening to read -> if there are unread, insert divider
+                if (panel._unreadCount > 0) {
+                    const divider = document.createElement('div');
+                    divider.className = 'chat-divider';
+                    messagesEl.appendChild(divider);
+                }
+                panel._unreadCount = 0;
+                if (unreadDot) unreadDot.style.visibility = 'hidden';
+            }
+        });
+    });
+
     function appendMessageTo(el, { sender, text }) {
         if (!el) return;
         const item = document.createElement('div');
@@ -1117,7 +1156,7 @@ function initChatFeature(socket, gameRoom) {
         if (isMe) item.classList.add('me');
         // ghi lại sender để so chuỗi với tin trước
         item.dataset.sender = sender;
-        
+
         const senderEl = document.createElement('div');
         senderEl.className = 'sender';
         senderEl.textContent = sender;
@@ -1126,11 +1165,11 @@ function initChatFeature(socket, gameRoom) {
         const textEl = document.createElement('div');
         textEl.className = 'text';
         textEl.textContent = text;
-        
+
         // nếu tin trước là của cùng một sender thì không hiển thị tên
         const lastItem = el.lastElementChild;
         const sameSenderAsLast = !!(lastItem && lastItem.classList && lastItem.classList.contains('chat-message') && lastItem.dataset && lastItem.dataset.sender === sender);
-        
+
         if (!isMe && !sameSenderAsLast) {
             item.appendChild(senderEl);
         }
@@ -1138,6 +1177,14 @@ function initChatFeature(socket, gameRoom) {
         item.appendChild(bubble);
         el.appendChild(item);
         el.scrollTop = el.scrollHeight;
+
+        // mark unread if its panel is collapsed and message is not mine
+        const panel = el.closest('.chat-panel');
+        if (panel && panel.classList.contains('collapsed') && !isMe) {
+            const dot = panel.querySelector('.unread-dot');
+            panel._unreadCount = (panel._unreadCount || 0) + 1;
+            if (dot) dot.style.visibility = 'visible';
+        }
     }
 
     function appendMessage(msg) {
@@ -1185,8 +1232,8 @@ function initChatFeature(socket, gameRoom) {
     if (waitingEls.input && waitingEls.sendBtn) rebind(waitingEls);
     if (resultEls.input && resultEls.sendBtn) rebind(resultEls);
 
-    // Socket listeners - ensure single registration; always write to both panels
-    if (!socket._chatListenersRegistered) {
+     // Socket listeners - ensure single registration; always write to both panels
+    if (socket && !socket._chatListenersRegistered) {
         socket.on('chatMessage', (msg) => {
             appendMessage(msg);
         });
@@ -1209,9 +1256,9 @@ function initChatFeature(socket, gameRoom) {
     };
     // Also initialize after DOM ready (for initial waiting screen)
     document.addEventListener('DOMContentLoaded', () => {
-        // wait until socket and gameRoom are ready
+        // wait until gameRoom is ready; init chat UI regardless of socket
         setTimeout(() => {
-            if (gameRoom?.socket) initChatFeature(gameRoom.socket, gameRoom);
+            if (gameRoom) initChatFeature(gameRoom.socket, gameRoom);
         }, 200);
     });
 

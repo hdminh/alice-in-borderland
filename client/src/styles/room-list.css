@@ -1,0 +1,43 @@
+/* Room list basic cards */
+.room-list { display: flex; flex-direction: column; gap: 8px; }
+.room-item { display: flex; justify-content: space-between; align-items: center; border: 1px solid #2a2d31; border-radius: 8px; padding: 8px; background: #1b1c1f; }
+.room-item .room-info { display: flex; gap: 12px; align-items: center; }
+.room-code { display: flex; gap: 8px; align-items: center; }
+.copy-btn { background: #374151; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.copy-btn:hover { background: #4b5563; }
+.privacy-badge { font-size: 12px; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.08); color: #e5e7eb; }
+.privacy-badge.public { color: #60a5fa; background: rgba(96,165,250,0.15); border: 1px solid #3b82f6; }
+.privacy-badge.private { color: #f87171; background: rgba(248,113,113,0.15); border: 1px solid #ef4444; }
+.error-text { color: #ef4444; font-size: 13px; background: rgba(239,68,68,0.1); padding: 6px 10px; border-radius: 6px; }
+
+/* Room list horizontal cards */
+.room-list.room-list-horizontal { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.room-card { border: 1px solid #2a2d31; border-radius: 10px; background: #1b1c1f; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.room-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.room-card-title { display: flex; flex-direction: column; gap: 4px; }
+.room-card-title .room-code-title { font-size: 16px; }
+.room-card-title .room-host { color: #e5e7eb; }
+.room-card-title .host-name { color: #fbbf24; font-weight: 700; }
+.room-card-title .room-players { color: #9ca3af; font-size: 13px; font-weight: 700; }
+.room-card-right { display: flex; align-items: center; gap: 6px; }
+.room-card-header .room-code-title { color: #ff6b6b; text-shadow: 0 0 8px rgba(255, 107, 107, 0.4); font-weight: 800; letter-spacing: 1px; }
+.room-card-body { display: flex; }
+.room-meta { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
+.room-card-actions { display: flex; justify-content: flex-end; }
+
+/* State badge */
+.state { border: 1px solid #2a2d31; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+.state.waiting { color: #4ecdc4; border-color: #3aa69e; background: rgba(78,205,196,0.15); }
+.state.playing { color: #f39c12; border-color: #c77f0e; background: rgba(243,156,18,0.15); }
+.state.result { color: #10b981; border-color: #0c8c67; background: rgba(16,185,129,0.15); }
+.state.unknown { color: #9ca3af; border-color: #4b5563; background: rgba(156,163,175,0.12); }
+
+/* Privacy badge */
+.privacy { border: 1px solid #2a2d31; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
+.privacy.public { color: #60a5fa; background: rgba(96,165,250,0.15); border-color: #3b82f6; }
+.privacy.private { color: #f87171; background: rgba(248,113,113,0.15); border-color: #ef4444; }
+
+/* Players & host */
+.room-meta .players { color: #e5e7eb; font-weight: 600; }
+.room-meta .host { color: #e5e7eb; font-weight: 600; }
+.room-meta .host .host-name { color: #fbbf24; font-weight: 700; }

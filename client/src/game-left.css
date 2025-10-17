@@ -1,0 +1,308 @@
+/* GameLeftArea - đồng bộ với Waiting Room và cải thiện UI */
+
+/* Header với lá bài + tên chế độ */
+.game-left .game-header.panel {
+  border: 1px solid #2a2d31;
+  border-radius: 12px;
+  padding: 12px;
+  background: linear-gradient(180deg, #262a30 0%, #22262c 100%);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  margin-bottom: 12px;
+}
+.game-left .header-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.game-left .header-top .card-badge {
+  width: 40px;
+  height: 54px;
+}
+.game-left .mode-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #ffffff; /* trắng như yêu cầu */
+  text-shadow: none; /* loại bỏ viền/đổ bóng quanh chữ */
+  border: none; /* đảm bảo không có viền quanh chữ */
+}
+
+/* Khung meta: vòng chơi + thời gian */
+.game-left .meta-panels {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.game-left .round-panel,
+.game-left .timer-panel {
+  border: 1px solid #2a2d31;
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+}
+.game-left .round-panel .meta-title,
+.game-left .timer-panel .meta-title {
+  font-size: 12px;
+  color: #9aa0a6;
+  font-weight: 700;
+}
+.game-left .round-panel .meta-value {
+  font-size: 16px;
+  font-weight: 800;
+  color: #e5e7eb;
+}
+.game-left .timer-panel .countdown { margin-top: 6px; }
+.game-left .timer-panel .countdown-text { margin-top: 6px; font-weight: 800; color: #e5e7eb; }
+
+/* Hiệu ứng 3 giây cuối: rung nhẹ + đổi màu chữ thời gian */
+.game-left .timer-panel.critical-time .countdown-text { color: #ff6b6b; }
+.game-left .timer-panel.critical-time .countdown-bar { animation: pulseBar 0.6s ease-in-out infinite; box-shadow: 0 0 10px rgba(255,107,107,0.6); }
+@keyframes pulseBar {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(1.2); }
+  100% { transform: scaleY(1); }
+}
+
+/* Vùng câu hỏi: nền đen chữ trắng để đồng bộ với ô đáp án */
+.game-left .question-area {
+  border: 1px solid #2a2d31;
+  border-radius: 10px;
+  padding: 10px;
+  background: #1b1c1f; /* đồng bộ với khung phòng chờ */
+}
+.game-left .question-area h3 {
+  margin: 0;
+  color: #ffffff; /* chữ trắng */
+  font-weight: 800;
+  font-size: 18px; /* tăng nhẹ kích thước chữ câu hỏi */
+}
+
+/* Ô đáp án dạng vuông + thu nhỏ lại + cải thiện độ đọc, đồng bộ với khung phòng chờ */
+.game-left .doors-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px; /* thu nhỏ gap */
+  margin-top: 8px;
+}
+.game-left .doors-container .door {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background: #1b1c1f;
+  border: 1px solid #2a2d31;
+  padding: 10px; /* giảm kích thước để đồng nhất với phòng chờ */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 84px; /* nhỏ hơn nữa để phù hợp hơn */
+  transition: background 0.15s ease, box-shadow 0.2s ease, transform 0.05s ease, border-color 0.2s ease;
+}
+.game-left .doors-container .door:hover {
+  background: #808080; /* màu nền xám khi hover theo yêu cầu */
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+.game-left .doors-container .door .door-status { display: none; }
+.game-left .doors-container .door .door-hint {
+  font-size: 15px; /* tăng font một chút */
+  color: #ffffff; /* chữ trắng */
+  font-weight: 800; /* tăng độ dày chữ */
+  text-align: center;
+}
+
+/* Hiệu ứng viền trắng nổi bật khi đang chọn trong lúc chơi */
+.game-left .door.selected { box-shadow: 0 0 0 2px rgba(255,255,255,0.85) inset; border-color: #ffffff; }
+
+/* Hiển thị kết quả sau khi hết thời gian */
+/* Ô đúng: viền xanh, phát sáng nhẹ */
+.game-left .door.correct { border-color: #10b981; box-shadow: 0 0 14px rgba(16,185,129,0.45); }
+/* Ô đã chọn sai: viền đỏ + nền hơi đỏ để nổi bật */
+.game-left .door.wrong { border-color: #ef4444; box-shadow: 0 0 14px rgba(239,68,68,0.45); }
+.game-left .door.you-survive { background: #0f2119; }
+.game-left .door.you-dead { background: #241112; }
+
+/* Vô hiệu hóa khi người chơi đã bị loại ở các vòng tiếp theo */
+.game-left .doors-container.disabled .door { opacity: 0.5; pointer-events: none; }
+
+/* Khung lựa chọn của khán giả rõ ràng + tô màu theo đáp án */
+.game-left .spectator-choices {
+  border: 1px solid #2a2d31;
+  border-radius: 10px;
+  padding: 8px;
+  background: #1b1f26;
+  margin-top: 10px;
+}
+.game-left .spectator-choices h4 { margin: 0 0 6px; color: #e5e7eb; }
+.game-left .spectator-choice { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 6px 8px; border-radius: 8px; }
+.game-left .spectator-choice.choice-1 { background: rgba(59,130,246,0.1); }
+.game-left .spectator-choice.choice-2 { background: rgba(234,179,8,0.12); }
+.game-left .spectator-choice.choice-3 { background: rgba(239,68,68,0.12); }
+.game-left .spectator-choice.choice-none { background: rgba(255,255,255,0.03); }
+.game-left .spectator-choice .player-name { color: #e5e7eb; font-weight: 700; }
+.game-left .spectator-choice .player-choice { color: #cbd5e1; font-weight: 700; }
+
+/* Responsive nhỏ: bỏ aspect để tránh quá cao */
+@media (max-width: 480px) {
+  .game-left .doors-container .door { aspect-ratio: auto; min-height: 64px; }
+}
+.game-left .game-header.panel .mode-title {
+  color: #ffffff; /* đảm bảo chữ trắng */
+  text-shadow: none; /* loại bỏ viền/đổ bóng quanh chữ */
+  border: none; /* không viền quanh chữ */
+}
+
+/* Khung meta: vòng chơi + thời gian */
+.game-left .meta-panels {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.game-left .round-panel,
+.game-left .timer-panel {
+  border: 1px solid #2a2d31;
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+}
+.game-left .round-panel .meta-title,
+.game-left .timer-panel .meta-title {
+  font-size: 12px;
+  color: #9aa0a6;
+  font-weight: 700;
+}
+.game-left .round-panel .meta-value {
+  font-size: 16px;
+  font-weight: 800;
+  color: #e5e7eb;
+}
+.game-left .timer-panel .countdown { margin-top: 6px; }
+.game-left .timer-panel .countdown-text { margin-top: 6px; font-weight: 800; color: #e5e7eb; }
+
+/* Hiệu ứng 3 giây cuối: chỉ phát sáng, không đổi kích thước */
+.game-left .timer-panel.critical-time .countdown-bar { animation: pulseBar 0.8s ease-in-out infinite; box-shadow: 0 0 8px rgba(255,107,107,0.5); }
+@keyframes pulseBar {
+  0% { box-shadow: 0 0 8px rgba(255,107,107,0.35); }
+  50% { box-shadow: 0 0 14px rgba(255,107,107,0.8); }
+  100% { box-shadow: 0 0 8px rgba(255,107,107,0.35); }
+}
+
+/* Vùng câu hỏi: nền đen chữ trắng để đồng bộ với ô đáp án */
+.game-left .question-area {
+  border: 1px solid #2a2d31;
+  border-radius: 10px;
+  padding: 10px;
+  background: #1b1c1f; /* đồng bộ với khung phòng chờ */
+}
+.game-left .question-area h3 {
+  margin: 0;
+  color: #ffffff; /* chữ trắng */
+  font-weight: 800;
+  font-size: 18px; /* tăng nhẹ kích thước chữ câu hỏi */
+}
+
+/* Ô đáp án dạng vuông + thu nhỏ lại + cải thiện độ đọc, đồng bộ với khung phòng chờ */
+.game-left .doors-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px; /* thu nhỏ gap */
+  margin-top: 8px;
+}
+.game-left .doors-container .door {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px; /* bo góc giống card ở phòng chờ */
+  background: #1b1c1f; /* nền đồng bộ với phòng chờ */
+  border: 1px solid #2a2d31; /* viền mặc định mỏng, đồng nhất */
+  padding: 12px; /* thu nhỏ padding */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 92px; /* thu nhỏ chiều cao tối thiểu */
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.05s ease, border-color 0.2s ease;
+}
+.game-left .doors-container .door:hover {
+  background: #808080; /* hover xám theo yêu cầu */
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+.game-left .doors-container .door .door-status { display: none; }
+.game-left .doors-container .door .door-hint {
+  font-size: 15px;
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Viền trắng nổi bật khi đang chọn trong lúc chơi */
+.game-left .door.selected { box-shadow: 0 0 0 2px rgba(255,255,255,0.85) inset; border-color: #ffffff; }
+
+/* Kết thúc thời gian: đúng nền xanh, sai nền đỏ và nhấn mạnh viền xanh ở đáp án đúng */
+.game-left .door.correct { border-color: #00FF00; box-shadow: 0 0 12px rgba(0,255,0,0.45); background: #00FF00; }
+.game-left .door.wrong { border-color: #ef4444; background: #FF0000; box-shadow: 0 0 12px rgba(239,68,68,0.45); }
+.game-left .door.correct-emphasis { border: 2px solid #00FF00; box-shadow: none; }
+.game-left .door.you-survive { background: #00FF00; }
+.game-left .door.you-dead { background: #FF0000; }
+
+/* Vô hiệu hóa khi người chơi đã bị loại ở các vòng tiếp theo */
+.game-left .doors-container.disabled .door { opacity: 0.5; pointer-events: none; filter: saturate(0.7); }
+
+/* Khung lựa chọn của khán giả rõ ràng + tô màu theo đáp án */
+.game-left .spectator-choices {
+  border: 1px solid #2a2d31;
+  border-radius: 10px;
+  padding: 8px;
+  background: #1b1f26;
+  margin-top: 10px;
+}
+.game-left .spectator-choices h4 { margin: 0 0 6px; color: #e5e7eb; }
+.game-left .spectator-choice { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 6px 8px; border-radius: 8px; }
+.game-left .spectator-choice.choice-1 { background: rgba(59,130,246,0.1); }
+.game-left .spectator-choice.choice-2 { background: rgba(234,179,8,0.12); }
+.game-left .spectator-choice.choice-3 { background: rgba(239,68,68,0.12); }
+.game-left .spectator-choice.choice-none { background: rgba(255,255,255,0.03); }
+.game-left .spectator-choice .player-name { color: #e5e7eb; font-weight: 700; }
+.game-left .spectator-choice .player-choice { color: #cbd5e1; font-weight: 700; }
+
+/* Responsive nhỏ: bỏ aspect để tránh quá cao */
+@media (max-width: 480px) {
+  .game-left .doors-container .door { aspect-ratio: auto; min-height: 64px; }
+}
+/* Kết thúc thời gian: bỏ disable, chỉ hiển thị màu sắc kết quả */
+/* Đáp án đúng: nền xanh lá */
+.game-left .door.correct { border-color: #00FF00; box-shadow: 0 0 12px rgba(0,255,0,0.45); background: #00FF00; }
+/* Nếu người chơi chọn sai: ô đã chọn nền đỏ */
+.game-left .door.wrong { border-color: #ef4444; background: #FF0000; box-shadow: 0 0 12px rgba(239,68,68,0.45); }
+/* Nhấn mạnh đáp án đúng với viền 2px xanh nếu người chơi chọn sai */
+.game-left .door.correct-emphasis { box-shadow: 0 0 0 2px #00FF00 inset; border-color: #00FF00; }
+/* Nếu người chơi chọn đúng: nền xanh lá ở ô đã chọn */
+.game-left .door.you-survive { background: #00FF00; }
+/* Nếu người chơi chọn sai: nền đỏ ở ô đã chọn */
+.game-left .door.you-dead { background: #FF0000; }
+
+/* Vô hiệu hóa khi người chơi đã bị loại ở các vòng tiếp theo */
+.game-left .doors-container.disabled .door { opacity: 0.5; pointer-events: none; }
+
+/* Khung lựa chọn của khán giả rõ ràng + tô màu theo đáp án */
+.game-left .spectator-choices {
+  border: 1px solid #2a2d31;
+  border-radius: 10px;
+  padding: 8px;
+  background: #1b1f26;
+  margin-top: 10px;
+}
+.game-left .spectator-choices h4 { margin: 0 0 6px; color: #e5e7eb; }
+.game-left .spectator-choice { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 6px 8px; border-radius: 8px; }
+.game-left .spectator-choice.choice-1 { background: rgba(59,130,246,0.1); }
+.game-left .spectator-choice.choice-2 { background: rgba(234,179,8,0.12); }
+.game-left .spectator-choice.choice-3 { background: rgba(239,68,68,0.12); }
+.game-left .spectator-choice.choice-none { background: rgba(255,255,255,0.03); }
+.game-left .spectator-choice .player-name { color: #e5e7eb; font-weight: 700; }
+.game-left .spectator-choice .player-choice { color: #cbd5e1; font-weight: 700; }
+
+/* Responsive nhỏ: bỏ aspect để tránh quá cao */
+@media (max-width: 480px) {
+  .game-left .doors-container .door { aspect-ratio: auto; min-height: 64px; }
+}

@@ -1,0 +1,39 @@
+/* Waiting screen layout */
+.waiting-content { display: flex; gap: 16px; align-items: flex-start; }
+.waiting-main { flex: 1; }
+
+/* Waiting screen polish */
+.waiting-left .room-info-panel { margin-bottom: 16px; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); border-color: #2a2d31; }
+.waiting-left .room-header h2 { margin: 0 0 8px; font-size: 20px; color: #e5e7eb; letter-spacing: 0.5px; }
+.waiting-left .room-info { gap: 12px; }
+.waiting-left .room-code-display { justify-content: center; }
+.waiting-left .player-count-info { text-align: center; }
+.waiting-left .room-controls { margin: 16px 0; gap: 12px; }
+.waiting-left .players-grid { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.waiting-left .player-card { transition: box-shadow 0.2s ease, transform 0.1s ease; }
+.waiting-left .player-card:hover { box-shadow: 0 6px 14px rgba(0,0,0,0.25); transform: translateY(-1px); }
+
+/* Waiting players grid 20 slots */
+.waiting-left .players-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.player-slot { border: 2px solid #2a2d31; border-radius: 12px; padding: 12px; background: #1b1c1f; min-height: 80px; display: flex; flex-direction: column; justify-content: center; }
+.player-slot.host { border-color: #eab308; }
+.player-slot.filled .player-name-highlight { font-weight: 700; font-size: 1.05rem; color: #e5e7eb; }
+.player-slot.filled .player-role { margin-top: 6px; font-size: 0.85rem; color: #9aa0a6; }
+.player-slot.empty { display: flex; align-items: center; justify-content: center; gap: 8px; color: #9aa0a6; }
+.player-slot .empty-icon { font-size: 1.4rem; color: #6b7280; }
+.player-slot .slot-number { font-size: 0.85rem; color: #6b7280; }
+.waiting-left .player-slot.me { border-color: #eab308; box-shadow: 0 0 12px rgba(234, 179, 8, 0.25); }
+.waiting-left .player-role { margin-top: 6px; font-size: 0.82rem; }
+.waiting-left .player-role.role-host { color: #ef4444; }
+.waiting-left .player-role.role-player { color: #10b981; }
+.empty-room-hint { color: #9aa0a6; opacity: 0.75; font-size: 0.95rem; padding: 8px 2px; }
+@media (max-width: 720px) { .waiting-left .players-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 540px) { .waiting-left .players-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Waiting room player slots (card look) */
+.players-grid .player-slot { border: 1px solid #2a2d31; border-radius: 10px; padding: 10px; background: #1b1c1f; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; min-height: 100px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.players-grid .player-slot.filled { border-color: #374151; }
+.players-grid .player-slot.filled.me { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.35) inset; }
+.players-grid .player-slot.empty { background: #151618; color: #9aa0a6; border-style: dashed; }
+.players-grid .player-slot .empty-icon { font-size: 20px; opacity: 0.6; }
+.players-grid .player-slot .slot-number { font-size: 11px; opacity: 0.7; }

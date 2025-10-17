@@ -2,10 +2,10 @@
   "name": "alice-in-borderland-game",
   "version": "1.0.0",
   "description": "Alice in Borderland multiplayer game room with Dead or Alive game",
-  "main": "server.js",
+  "main": "server/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js",
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js",
     "client": "python3 -m http.server 8000"
   },
   "keywords": [
